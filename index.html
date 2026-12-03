@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inly Body Twin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Explore an anatomy with a virtual probe, watch a self-scan reveal real tissue, then explore Gabe’s right thigh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+ "three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.3/build/index.module.js"
+}}
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="app">
+  <header class="top">
+    <div class="brand">inly <span>body twin</span></div>
+    <nav class="steps" id="steps">
+      <button data-act="1" class="on"><b>1</b>Atlas</button>
+      <button data-act="2"><b>2</b>Self-scan</button>
+      <button data-act="3"><b>3</b>Gabe’s thigh</button>
+    </nav>
+    <button class="chip" id="credits-btn" aria-expanded="false">Credits</button>
+    <div class="credits-pop" id="credits" hidden>Anatomy: Z-Anatomy (CC BY-SA 4.0) and BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Thigh tissue: Visible Human Project®, U.S. National Library of Medicine. Ultrasound: Gabe's Clarius scans.</div>
+  </header>
+
+  <!-- ACT 1: atlas -->
+  <section class="act" id="act1">
+    <div class="slot" id="slot-atlas"></div>
+    <div class="layers" id="layers">
+      <button data-sys="skin">Skin</button><button data-sys="muscular" class="on">Muscles</button><button data-sys="skeletal" class="on">Bones</button><button data-sys="cardiovascular" class="on">Vessels</button><button data-sys="visceral" class="on">Organs</button>
+    </div>
+    <div class="hint" id="hint1">Click and drag on the body to move the probe</div>
+    <aside class="side">
+      <div class="card us">
+        <div class="card-h"><span class="eye">Ultrasound</span></div>
+        <div class="usbox"><canvas id="bmode1"></canvas><div class="depthscale" id="ds1"></div><div class="us-empty" id="us-empty">Click the body to place the probe</div></div>
+        <div class="row-ctl"><span class="eye">Depth</span><div class="seg" id="depth1"><button data-d="0.04">4 cm</button><button data-d="0.08" class="on">8 cm</button><button data-d="0.14">14 cm</button></div><button class="ghost" id="orient1">Turn 90°</button></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="eye">Under the probe</span></div>
+        <ol class="under" id="under1"><li class="muted">Nothing yet</li></ol>
+      </div>
+      <button class="cta" id="go2">Start my thigh self-scan <span>→</span></button>
+    </aside>
+    <div class="loading" id="load1"><div class="orb"></div><b>Building the body</b><span id="load1-msg">anatomy · 0%</span></div>
+  </section>
+
+  <!-- ACT 2: self-scan -->
+  <section class="act" id="act2" hidden>
+    <div class="a2">
+      <div class="phone">
+        <div class="scr">
+          <div class="slot" id="slot-guide"></div><svg id="ovg" class="ov"></svg>
+          <div class="ph-top"><div class="isl"></div><div class="ph-status"><span>9:41</span><span>●●●</span></div>
+            <div class="ph-head"><b>×</b><div><div class="ph-title">Thigh</div><div class="ph-sub" id="ph-sub"><i></i>LIVE · STEP 1 OF 2</div></div><b>?</b></div>
+            <div class="ph-bar"><i id="ph-bar"></i></div>
+            <div class="ph-pill" id="ph-pill"><i></i><span>Place the wand on the spot</span></div>
+          </div>
+          <div class="ph-bottom"><div class="ph-card"><div class="ph-row"><span>TISSUE SCANNED</span><span id="ph-pct">0%</span></div><div class="ph-track"><i id="ph-track"></i></div><p id="ph-tip">Rest the wand on the glowing spot.</p></div></div>
+        </div>
+      </div>
+      <div class="twin">
+        <div class="twin-h">
+          <div><div class="eye" id="tw-eye">Generic anatomy</div><h2 id="tw-title">Before the scan</h2></div>
+          
+        </div>
+        <div class="slot" id="slot-twin"><svg id="ov2" class="ov"></svg></div>
+                <div class="a2-ctl"><button class="ghost" id="play2">Pause</button><button class="ghost" id="restart2">Restart</button><div class="scrub"><input type="range" id="scrub2" min="0" max="1000" value="0"></div><button class="cta small" id="go3" disabled>Explore Gabe’s thigh <span>→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: explore -->
+  <section class="act" id="act3" hidden>
+    <div class="slot" id="slot-explore"><svg id="ov3" class="ov"></svg></div>
+    <div class="a3-l">
+      <div class="eye">From Clarius scans · 09–20/11</div>
+      <h2>Gabe’s right thigh</h2>
+      <div class="views" id="cut3">
+        <button data-c="sag" class="on">Lengthwise</button><button data-c="slice">Cross-section</button><button data-c="quarter">Cutaway</button>
+        <button data-c="muscle">Muscles</button><button data-c="bone">Bone</button><button data-c="whole">Outside</button>
+      </div>
+      <div class="slz" id="slz3" hidden><span class="eye">Hip</span><input type="range" id="slicez" min="0" max="1000" value="420" aria-label="Slice position"><span class="eye">Knee</span></div>
+      <label class="tog"><input type="checkbox" id="pins3" checked> Labels</label>
+    </div>
+    <aside class="a3-r">
+      <div class="card">
+        <div class="card-h"><span class="eye">Gabe’s real scan · Clarius, lengthwise, mid-thigh</span></div>
+        <img class="realscan" src="assets/us_long.png" alt="Gabe's real lengthwise ultrasound of the front thigh">
+      </div>
+    </aside>
+  </section>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
